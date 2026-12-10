@@ -1,4 +1,4 @@
-# OSINT Engine v0
+# osint-engine-v0
 
 [![CI](https://github.com/geldois/osint-engine-v0/actions/workflows/ci.yml/badge.svg)](https://github.com/geldois/osint-engine-v0/actions)
 [![Python](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgeldois%2Fosint-engine-v0%2Fmain%2Fpyproject.toml&query=%24.project.requires-python&label=python&color=blue)](https://www.python.org)
