@@ -7,8 +7,6 @@
 Entity relationship graph engine that expands identifiers into a fully traceable network of connections sourced
 exclusively from official public records.
 
-**Live:** [osint-engine.duckdns.org/docs](https://osint-engine.duckdns.org/docs)
-
 ## Overview
 
 A **CNPJ** enters the engine as a root identifier. The engine queries official public records, constructs a typed
