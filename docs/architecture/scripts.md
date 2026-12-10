@@ -145,10 +145,10 @@ version, the workflows install whatever that key names, and the README's setup s
 repeating the number. The container image's uv tag and digest cannot read it, so a test compares the tag with the key
 and a drift fails the commit instead of the first image build; the digest moves with the tag by hand.
 
-Tools resolve to the pinned ones through the committed environment file for direnv, which puts the virtual environment's
-executables first on the path. Without it a version manager's shim of the same tool can win in an editor or a shell, and
-a shim with no version set makes that tool fail on start; the gates never depend on it, since they run every tool
-through uv. Which package installs each gate's executable is read from the environment's own metadata, not from a table.
+Tools resolve to the pinned ones through the version manager's committed configuration, which puts the virtual
+environment's executables first on the path. Without it a shim of the same tool can win in an editor or a shell, and a
+shim with no version set makes that tool fail on start; the gates never depend on it, since they run every tool through
+uv. Which package installs each gate's executable is read from the environment's own metadata, not from a table.
 
 Every value a tool enforces, such as line width, indentation and line endings, is written once, in that tool's own
 configuration. The editor-neutral configuration file only mirrors them for editors that cannot read the tools, and a

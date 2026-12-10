@@ -77,11 +77,12 @@ def test_the_dockerfile_uv_image_is_the_required_version() -> None:
     assert required == f"=={match.group(1)}"
 
 
-def test_the_environment_file_puts_the_project_tools_first() -> None:
-    lines = (ROOT / ".envrc").read_text(encoding="utf-8").splitlines()
+def test_the_version_manager_puts_the_project_tools_first() -> None:
+    config = tomllib.loads((ROOT / ".mise.toml").read_text(encoding="utf-8"))
 
-    assert lines == ["PATH_add .venv/bin"]
-    assert ".envrc" in _tracked()
+    assert _get(config, "env", "_", "path") == [".venv/bin"]
+    assert ".mise.toml" in _tracked()
+    assert ".envrc" not in _tracked()
 
 
 def test_every_editorconfig_section_matches_a_tracked_file() -> None:
