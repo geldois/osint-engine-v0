@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.application.use_cases.credentials.list_credentials import (
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.application.use_cases.credentials.list_credentials import (
     ListExternalCredentials,
 )
 

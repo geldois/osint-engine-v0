@@ -8,10 +8,10 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient, Timeout
 
-from osint_engine.config.croot import build_container
-from osint_engine.config.settings import Settings
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
-from osint_engine.interface.http.schemas.revision_schema import RevisionSchema
+from osint_engine_v0.config.croot import build_container
+from osint_engine_v0.config.settings import Settings
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.schemas.revision_schema import RevisionSchema
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
@@ -19,12 +19,12 @@ if TYPE_CHECKING:
     from asyncpg import Pool
     from fastapi import FastAPI
 
-    from osint_engine.application.contracts.services.kipflow_rate_limiter import (
+    from osint_engine_v0.application.contracts.services.kipflow_rate_limiter import (
         KipFlowRateLimiter,
     )
-    from osint_engine.config.container import Container, Policies
-    from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.config.container import Container, Policies
+    from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
     from tests.fixtures.persistence import MakeMemStorage
 
 type MakeContainer = Callable[..., Container]

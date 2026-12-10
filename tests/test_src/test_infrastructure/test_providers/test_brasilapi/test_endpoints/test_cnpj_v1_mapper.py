@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.domain.entities.edges import (
     CompanyHasCnae,
     CompanyHasEmail,
     CompanyHasMember,
@@ -14,11 +14,11 @@ from osint_engine.domain.entities.edges import (
     CompanyOwnsCompany,
     PersonOwnsCompany,
 )
-from osint_engine.domain.entities.nodes import Address, Company, Email, Person
-from osint_engine.infrastructure.errors.provider_error import (
+from osint_engine_v0.domain.entities.nodes import Address, Company, Email, Person
+from osint_engine_v0.infrastructure.errors.provider_error import (
     UnexpectedFieldTypeError,
 )
-from osint_engine.infrastructure.providers.brasilapi.endpoints.cnpj_v1_mapper import (
+from osint_engine_v0.infrastructure.providers.brasilapi.endpoints.cnpj_v1_mapper import (  # noqa: E501
     _map_address,  # pyright: ignore[reportPrivateUsage]
     _map_cnaes,  # pyright: ignore[reportPrivateUsage]
     _map_company,  # pyright: ignore[reportPrivateUsage]
@@ -38,7 +38,7 @@ from tests.data.brasilapi import (
 )
 
 if TYPE_CHECKING:
-    from osint_engine.infrastructure.providers.payload import Payload
+    from osint_engine_v0.infrastructure.providers.payload import Payload
     from tests.fixtures.providers import MakePayload
 
 

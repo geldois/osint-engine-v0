@@ -5,18 +5,18 @@ from uuid import UUID
 
 import pytest
 
-from osint_engine.application.errors.entity_fetch_error import AlreadyFetchedError
-from osint_engine.application.revision.policies.revision_selection_policy import (
+from osint_engine_v0.application.errors.entity_fetch_error import AlreadyFetchedError
+from osint_engine_v0.application.revision.policies.revision_selection_policy import (
     select_current_by_newest_fetched,
 )
-from osint_engine.application.use_cases.expansion.expand_by_cnpj import ExpandByCNPJ
-from osint_engine.domain.entities.nodes import Company
+from osint_engine_v0.application.use_cases.expansion.expand_by_cnpj import ExpandByCNPJ
+from osint_engine_v0.domain.entities.nodes import Company
 from tests.fakes.fetchers import FakeCNPJFetcher
 
 if TYPE_CHECKING:
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.bases.entity import Entity
-    from osint_engine.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.bases.entity import Entity
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
     from tests.fixtures.application import (
         MakeEntityRecord,
         MakeEntityRevision,

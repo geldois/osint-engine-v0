@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 import pytest
 from httpx2 import Request, RequestError, Response
 
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.infrastructure.errors.provider_error import ProviderRequestError
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.infrastructure.errors.provider_error import ProviderRequestError
 from tests.data.brasilapi import CNPJ, COMPLETE_PAYLOAD_DATA
 
 if TYPE_CHECKING:

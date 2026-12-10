@@ -7,7 +7,7 @@ import pytest
 if TYPE_CHECKING:
     from httpx2 import AsyncClient
 
-    from osint_engine.config.settings import Settings
+    from osint_engine_v0.config.settings import Settings
 
 
 class TestFastAPICORSConfiguration:

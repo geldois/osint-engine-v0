@@ -6,13 +6,13 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.application.revision.policies.revision_merge_policy import (
+from osint_engine_v0.application.revision.policies.revision_merge_policy import (
     merge_by_filled_fields_policy,
 )
-from osint_engine.application.revision.policies.revision_selection_policy import (
+from osint_engine_v0.application.revision.policies.revision_selection_policy import (
     select_current_by_newest_fetched,
 )
-from osint_engine.domain.errors.entity_error import EntityNotFoundError
+from osint_engine_v0.domain.errors.entity_error import EntityNotFoundError
 from tests.fakes.domain import FakeMergeableNode
 
 if TYPE_CHECKING:

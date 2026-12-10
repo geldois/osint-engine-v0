@@ -4,7 +4,7 @@ import time
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from osint_engine.infrastructure.hashers.argon2_password_hasher import (
+    from osint_engine_v0.infrastructure.hashers.argon2_password_hasher import (
         Argon2PasswordHasher,
     )
 

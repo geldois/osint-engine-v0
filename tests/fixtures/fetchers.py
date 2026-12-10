@@ -17,8 +17,8 @@ from tests.fakes.fetchers import (
 )
 
 if TYPE_CHECKING:
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
     from tests.fixtures.application import MakeEntityRevision
     from tests.fixtures.domain import MakeGraph
 

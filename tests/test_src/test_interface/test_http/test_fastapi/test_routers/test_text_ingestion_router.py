@@ -6,9 +6,9 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient
 
-from osint_engine.domain.entities.nodes import Person
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
-from osint_engine.interface.http.schemas.graph_schema import GraphSchema
+from osint_engine_v0.domain.entities.nodes import Person
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.schemas.graph_schema import GraphSchema
 from tests.helpers import masked_overlapping_cpf
 
 if TYPE_CHECKING:

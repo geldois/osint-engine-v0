@@ -3,7 +3,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-_GENERATED_DIR = Path("src/osint_engine/infrastructure/persistence/pg/generated")
+_GENERATED_DIR = Path("src/osint_engine_v0/infrastructure/persistence/pg/generated")
 _KEEP = {"models.py", "__init__.py"}
 
 

@@ -8,39 +8,39 @@ from typing import TYPE_CHECKING
 import pytest
 from httpx2 import AsyncClient, MockTransport
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.infrastructure.providers.brasilapi.endpoints.cep_v2_fetcher import (
+from osint_engine_v0.infrastructure.providers.brasilapi.endpoints.cep_v2_fetcher import (  # noqa: E501
     BrasilAPICEPv2Fetcher,
 )
-from osint_engine.infrastructure.providers.brasilapi.endpoints.cnpj_v1_fetcher import (
+from osint_engine_v0.infrastructure.providers.brasilapi.endpoints.cnpj_v1_fetcher import (  # noqa: E501
     BrasilAPICNPJv1Fetcher,
 )
-from osint_engine.infrastructure.providers.kipflow.endpoints.cpf_fetcher import (
+from osint_engine_v0.infrastructure.providers.kipflow.endpoints.cpf_fetcher import (
     KipFlowCPFFetcher,
 )
-from osint_engine.infrastructure.providers.kipflow.endpoints.legal_process_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.kipflow.endpoints.legal_process_fetcher import (  # noqa: E501
     KipFlowLegalProcessFetcher,
 )
-from osint_engine.infrastructure.providers.kipflow.in_memory_rate_limiter import (
+from osint_engine_v0.infrastructure.providers.kipflow.in_memory_rate_limiter import (
     InMemoryKipFlowRateLimiter,
 )
-from osint_engine.infrastructure.providers.payload import Payload
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.ceaf_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.payload import Payload
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.ceaf_fetcher import (  # noqa: E501
     PortalTransparenciaCEAFFetcher,
 )
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.ceis_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.ceis_fetcher import (  # noqa: E501
     PortalTransparenciaCEISFetcher,
 )
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.cepim_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.cepim_fetcher import (  # noqa: E501
     PortalTransparenciaCEPIMFetcher,
 )
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.cnep_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.cnep_fetcher import (  # noqa: E501
     PortalTransparenciaCNEPFetcher,
 )
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.pep_fetcher import (  # noqa: E501
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.pep_fetcher import (  # noqa: E501
     PortalTransparenciaPEPFetcher,
 )
 

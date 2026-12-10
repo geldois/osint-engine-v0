@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.domain.entities.nodes import TextSource
-from osint_engine.domain.errors.text_source_error import TextSourceEmptyError
+from osint_engine_v0.domain.entities.nodes import TextSource
+from osint_engine_v0.domain.errors.text_source_error import TextSourceEmptyError
 
 
 class TestTextSourceIdentity:

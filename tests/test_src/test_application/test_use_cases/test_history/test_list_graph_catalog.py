@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.use_cases.history.list_graph_catalog import (
+from osint_engine_v0.application.use_cases.history.list_graph_catalog import (
     GraphCatalogEntry,
     ListGraphCatalog,
 )

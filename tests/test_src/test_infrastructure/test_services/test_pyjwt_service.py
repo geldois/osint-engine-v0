@@ -9,10 +9,10 @@ from jwt import (  # pyright: ignore[reportUnknownVariableType]
     encode,
 )
 
-from osint_engine.infrastructure.errors.token_error import InvalidTokenError
+from osint_engine_v0.infrastructure.errors.token_error import InvalidTokenError
 
 if TYPE_CHECKING:
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
 
 
 class TestPyJWTServiceAlgorithmProperty:

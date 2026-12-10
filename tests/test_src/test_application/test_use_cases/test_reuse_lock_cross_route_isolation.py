@@ -4,16 +4,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.application.errors.entity_fetch_error import AlreadyFetchedError
-from osint_engine.application.use_cases.expansion.expand_by_ceaf import ExpandByCEAF
-from osint_engine.application.use_cases.expansion.expand_by_cpf import ExpandByCPF
-from osint_engine.application.use_cases.expansion.expand_by_legal_process import (
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.application.errors.entity_fetch_error import AlreadyFetchedError
+from osint_engine_v0.application.use_cases.expansion.expand_by_ceaf import ExpandByCEAF
+from osint_engine_v0.application.use_cases.expansion.expand_by_cpf import ExpandByCPF
+from osint_engine_v0.application.use_cases.expansion.expand_by_legal_process import (
     ExpandByLegalProcess,
 )
-from osint_engine.application.use_cases.expansion.expand_by_pep import ExpandByPEP
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.entities.nodes import Person
+from osint_engine_v0.application.use_cases.expansion.expand_by_pep import ExpandByPEP
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.nodes import Person
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision, MakeExternalCredential

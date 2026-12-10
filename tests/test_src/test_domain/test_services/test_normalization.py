@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.domain.errors.document_error import InvalidMaskedDocumentError
-from osint_engine.domain.services.normalization import (
+from osint_engine_v0.domain.errors.document_error import InvalidMaskedDocumentError
+from osint_engine_v0.domain.services.normalization import (
     normalize_address_number,
     normalize_masked_document,
     normalize_str_to_digits_only,

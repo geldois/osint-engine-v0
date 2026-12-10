@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
-from osint_engine.infrastructure.persistence.mem.default_pattern_sets import (
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.infrastructure.persistence.mem.default_pattern_sets import (
     BRAZILIAN_DOCUMENTS_V1,
 )
-from osint_engine.interface.http.presenters.text_pattern_set_presenter import (
+from osint_engine_v0.interface.http.presenters.text_pattern_set_presenter import (
     text_pattern_catalog_to_schema,
 )
 

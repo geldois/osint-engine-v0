@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.application.errors.application_error import ApplicationError
+from osint_engine_v0.application.errors.application_error import ApplicationError
 
 
 class FakeApplicationError(ApplicationError, error_code="TEST"):

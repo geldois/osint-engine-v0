@@ -2,21 +2,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
-from osint_engine.application.contracts.fetchers.ceaf_fetcher import CEAFFetcher
-from osint_engine.application.contracts.fetchers.ceis_fetcher import CEISFetcher
-from osint_engine.application.contracts.fetchers.cepim_fetcher import CEPIMFetcher
-from osint_engine.application.contracts.fetchers.cnep_fetcher import CNEPFetcher
-from osint_engine.application.contracts.fetchers.cnpj_fetcher import CNPJFetcher
-from osint_engine.application.contracts.fetchers.cpf_fetcher import CPFFetcher
-from osint_engine.application.contracts.fetchers.legal_process_fetcher import (
+from osint_engine_v0.application.contracts.fetchers.ceaf_fetcher import CEAFFetcher
+from osint_engine_v0.application.contracts.fetchers.ceis_fetcher import CEISFetcher
+from osint_engine_v0.application.contracts.fetchers.cepim_fetcher import CEPIMFetcher
+from osint_engine_v0.application.contracts.fetchers.cnep_fetcher import CNEPFetcher
+from osint_engine_v0.application.contracts.fetchers.cnpj_fetcher import CNPJFetcher
+from osint_engine_v0.application.contracts.fetchers.cpf_fetcher import CPFFetcher
+from osint_engine_v0.application.contracts.fetchers.legal_process_fetcher import (
     LegalProcessFetcher,
 )
-from osint_engine.application.contracts.fetchers.pep_fetcher import PEPFetcher
+from osint_engine_v0.application.contracts.fetchers.pep_fetcher import PEPFetcher
 
 if TYPE_CHECKING:
-    from osint_engine.application.auth.external_credential import ExternalCredential
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.application.auth.external_credential import ExternalCredential
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
 
 
 class FakeCNPJFetcher(CNPJFetcher):

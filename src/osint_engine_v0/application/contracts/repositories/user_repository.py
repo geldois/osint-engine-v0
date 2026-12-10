@@ -1,0 +1,21 @@
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from osint_engine_v0.application.auth.user import User
+
+
+class UserRepository(ABC):
+    @abstractmethod
+    def __init__(self) -> None:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def find(self, *, username: str) -> User | None:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def save(self, *, user: User) -> bool:
+        raise NotImplementedError

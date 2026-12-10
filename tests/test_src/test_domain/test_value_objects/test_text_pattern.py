@@ -4,10 +4,12 @@ import re
 
 import pytest
 
-from osint_engine.domain.entities.nodes import Address, Company, Person
-from osint_engine.domain.errors.text_pattern_error import FieldPatternGroupMismatchError
-from osint_engine.domain.value_objects.pattern_set_id import PatternSetID
-from osint_engine.domain.value_objects.text_pattern import (
+from osint_engine_v0.domain.entities.nodes import Address, Company, Person
+from osint_engine_v0.domain.errors.text_pattern_error import (
+    FieldPatternGroupMismatchError,
+)
+from osint_engine_v0.domain.value_objects.pattern_set_id import PatternSetID
+from osint_engine_v0.domain.value_objects.text_pattern import (
     FieldPattern,
     TextPatternName,
     TextPatternSet,

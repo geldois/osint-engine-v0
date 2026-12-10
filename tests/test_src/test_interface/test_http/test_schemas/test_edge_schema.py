@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Literal, override
 
 import pytest
 
-from osint_engine.interface.http.errors.schema_error import (
+from osint_engine_v0.interface.http.errors.schema_error import (
     DuplicateSchemaRegistrationError,
     MissingDiscriminatorFieldError,
     UnmappedTypeSchemaError,
 )
-from osint_engine.interface.http.schemas.edge_schema import (
+from osint_engine_v0.interface.http.schemas.edge_schema import (
     EdgeSchema,
     EdgeSchemaRegistry,
 )
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from uuid import UUID
 
-    from osint_engine.domain.entities.bases.edge import Edge
+    from osint_engine_v0.domain.entities.bases.edge import Edge
 
 
 def _concrete_edge_schemas() -> list[type[EdgeSchema[Edge[UUID, UUID, UUID]]]]:
@@ -28,7 +28,7 @@ def _concrete_edge_schemas() -> list[type[EdgeSchema[Edge[UUID, UUID, UUID]]]]:
 
     def _walk(*, base: type) -> None:
         for cls in base.__subclasses__():
-            if not isabstract(cls) and cls.__module__.startswith("osint_engine"):
+            if not isabstract(cls) and cls.__module__.startswith("osint_engine_v0"):
                 result.append(cls)
 
             _walk(base=cls)

@@ -7,16 +7,16 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient, MockTransport, Request, Response
 
-from osint_engine.domain.entities.nodes import Person
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
-from osint_engine.interface.http.schemas.graph_schema import GraphSchema
+from osint_engine_v0.domain.entities.nodes import Person
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.schemas.graph_schema import GraphSchema
 from tests.data.brasilapi import CNPJ, COMPLETE_PAYLOAD_DATA
 from tests.helpers import masked_overlapping_cpf
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
 
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
     from tests.fixtures.application import MakeEntityRevision
     from tests.fixtures.interface import MakeContainer
     from tests.fixtures.persistence import MakeMemStorage

@@ -1,0 +1,42 @@
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from typing import override
+
+from jwt import PyJWTError, decode, encode  # pyright: ignore[reportUnknownVariableType]
+
+from osint_engine_v0.application.contracts.services.jwt_service import JWTService
+from osint_engine_v0.infrastructure.errors.token_error import InvalidTokenError
+
+
+class PyJWTService(JWTService):
+    _JWT_ALGORITHM = "HS256"
+
+    def __init__(self, *, access_token_expire_minutes: int, secret_key: str) -> None:
+        self.access_token_expire_minutes = access_token_expire_minutes
+        self.secret_key = secret_key
+
+    @property
+    def algorithm(self) -> str:
+        return self._JWT_ALGORITHM
+
+    @override
+    def create_access_token(self, *, username: str) -> str:
+        expiration_time = datetime.now(tz=UTC) + timedelta(
+            minutes=self.access_token_expire_minutes
+        )
+
+        return encode(
+            payload={"exp": expiration_time, "sub": username},
+            key=self.secret_key,
+            algorithm=self._JWT_ALGORITHM,
+        )
+
+    @override
+    def decode_access_token(self, *, token: str) -> dict[str, object]:
+        try:
+            return decode(
+                jwt=token, key=self.secret_key, algorithms=[self._JWT_ALGORITHM]
+            )
+        except (PyJWTError, ValueError) as exception:
+            raise InvalidTokenError(detail=str(exception)) from exception

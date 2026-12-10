@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.interface.errors.interface_error import InterfaceError
+from osint_engine_v0.interface.errors.interface_error import InterfaceError
 
 
 class FakeInterfaceError(InterfaceError, error_code="TEST"):

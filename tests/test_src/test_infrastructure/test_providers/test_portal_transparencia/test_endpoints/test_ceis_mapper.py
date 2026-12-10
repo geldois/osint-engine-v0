@@ -4,12 +4,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.domain.entities.edges import (
     CompanyReceivedSanction,
     PersonReceivedSanction,
 )
-from osint_engine.domain.entities.nodes import Company, Person, Sanction
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.ceis_mapper import (  # noqa: E501
+from osint_engine_v0.domain.entities.nodes import Company, Person, Sanction
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.ceis_mapper import (  # noqa: E501
     _map_company_stub,  # pyright: ignore[reportPrivateUsage]
     _map_person_stub,  # pyright: ignore[reportPrivateUsage]
     _map_sanction,  # pyright: ignore[reportPrivateUsage]
@@ -17,7 +17,7 @@ from osint_engine.infrastructure.providers.portal_transparencia.endpoints.ceis_m
 )
 
 if TYPE_CHECKING:
-    from osint_engine.infrastructure.providers.payload import Payload
+    from osint_engine_v0.infrastructure.providers.payload import Payload
     from tests.fixtures.providers import MakePayload
 
 _SANCTION_DATA: dict[str, object] = {

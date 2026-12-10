@@ -4,21 +4,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from osint_engine.infrastructure.errors.uow_error import (
+from osint_engine_v0.infrastructure.errors.uow_error import (
     UoWAlreadyPreparedError,
     UoWNotPreparedError,
 )
-from osint_engine.infrastructure.persistence.hybrid_uow import HybridUoW
-from osint_engine.infrastructure.persistence.pg.repositories.pg_external_credential_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.hybrid_uow import HybridUoW
+from osint_engine_v0.infrastructure.persistence.pg.repositories.pg_external_credential_repository import (  # noqa: E501
     PgExternalCredentialRepository,
 )
 
 if TYPE_CHECKING:
     from asyncpg import Pool
 
-    from osint_engine.config.container import Policies
-    from osint_engine.config.settings import Settings
-    from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
+    from osint_engine_v0.config.container import Policies
+    from osint_engine_v0.config.settings import Settings
+    from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
     from tests.fakes.persistence import FakePgPool
     from tests.fixtures.application import (
         MakeEntityRevision,

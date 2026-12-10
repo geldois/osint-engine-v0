@@ -6,42 +6,49 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.application.errors.auth_error import (
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.application.errors.auth_error import (
     InvalidCredentialsError,
     UsernameTakenError,
 )
-from osint_engine.application.errors.entity_fetch_error import AlreadyFetchedError
-from osint_engine.application.errors.external_credential_error import (
+from osint_engine_v0.application.errors.entity_fetch_error import AlreadyFetchedError
+from osint_engine_v0.application.errors.external_credential_error import (
     ExternalCredentialNotFoundError,
 )
-from osint_engine.application.errors.revision_error import EmptyRevisionSelectionError
-from osint_engine.domain.entities.nodes import Company
-from osint_engine.domain.errors.domain_error import MissingErrorIdentityContractError
-from osint_engine.domain.errors.edge_error import EdgeSelfLoopError
-from osint_engine.domain.errors.entity_error import (
+from osint_engine_v0.application.errors.revision_error import (
+    EmptyRevisionSelectionError,
+)
+from osint_engine_v0.domain.entities.nodes import Company
+from osint_engine_v0.domain.errors.domain_error import MissingErrorIdentityContractError
+from osint_engine_v0.domain.errors.edge_error import EdgeSelfLoopError
+from osint_engine_v0.domain.errors.entity_error import (
     EntityInvalidIdentifierError,
     EntityNotFoundError,
 )
-from osint_engine.domain.errors.graph_error import (
+from osint_engine_v0.domain.errors.graph_error import (
     GraphHasNoNodesError,
     GraphInconsistentError,
     GraphRootNotInNodesError,
 )
-from osint_engine.domain.errors.sanitization_error import InvalidCNPJError
-from osint_engine.infrastructure.errors.external_credential_error import (
+from osint_engine_v0.domain.errors.sanitization_error import InvalidCNPJError
+from osint_engine_v0.infrastructure.errors.external_credential_error import (
     ExternalCredentialRejectedError,
 )
-from osint_engine.infrastructure.errors.provider_error import (
+from osint_engine_v0.infrastructure.errors.provider_error import (
     ProviderError,
     UnexpectedFieldFormatError,
     UnexpectedFieldTypeError,
     UnexpectedPayloadError,
 )
-from osint_engine.infrastructure.errors.token_error import InvalidTokenError, TokenError
-from osint_engine.infrastructure.errors.uow_error import UoWError
-from osint_engine.interface.http.errors.schema_error import UnmappedTypeSchemaError
-from osint_engine.interface.http.mappers.http_status_mapper import map_status_from_error
+from osint_engine_v0.infrastructure.errors.token_error import (
+    InvalidTokenError,
+    TokenError,
+)
+from osint_engine_v0.infrastructure.errors.uow_error import UoWError
+from osint_engine_v0.interface.http.errors.schema_error import UnmappedTypeSchemaError
+from osint_engine_v0.interface.http.mappers.http_status_mapper import (
+    map_status_from_error,
+)
 
 
 class _ConcreteTokenError(TokenError, error_code="TEST_TOKEN_ERROR"):

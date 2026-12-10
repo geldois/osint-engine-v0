@@ -3,12 +3,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.domain.entities.edges import (
     CompanyIsPartyInLegalProcess,
     PersonIsPartyInLegalProcess,
 )
-from osint_engine.domain.entities.nodes import Company, LegalProcess, Person
-from osint_engine.infrastructure.providers.kipflow.endpoints.legal_process_mapper import (  # noqa: E501
+from osint_engine_v0.domain.entities.nodes import Company, LegalProcess, Person
+from osint_engine_v0.infrastructure.providers.kipflow.endpoints.legal_process_mapper import (  # noqa: E501
     _map_company_stub,  # pyright: ignore[reportPrivateUsage]
     _map_legal_process,  # pyright: ignore[reportPrivateUsage]
     _map_person_stub,  # pyright: ignore[reportPrivateUsage]

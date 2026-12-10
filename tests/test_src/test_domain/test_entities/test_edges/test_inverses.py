@@ -5,8 +5,8 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.domain.entities.bases.edge import Edge
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.domain.entities.bases.edge import Edge
+from osint_engine_v0.domain.entities.edges import (
     AddressHostsCompany,
     AddressHostsPerson,
     AddressMentionedInText,
@@ -43,8 +43,8 @@ from osint_engine.domain.entities.edges import (
     TextSourceMentionsCompany,
     TextSourceMentionsPerson,
 )
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.entities.nodes import (
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.nodes import (
     AddressID,
     Cnae,
     CnaeID,
@@ -58,7 +58,7 @@ from osint_engine.domain.entities.nodes import (
     SanctionID,
     TextSourceID,
 )
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
 
 _address_id = AddressID(uuid4())
 _cnae_id = CnaeID(uuid4())

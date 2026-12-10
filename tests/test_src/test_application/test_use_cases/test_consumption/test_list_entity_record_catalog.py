@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.application.use_cases.consumption.list_entity_record_catalog import (
+from osint_engine_v0.application.use_cases.consumption.list_entity_record_catalog import (  # noqa: E501
     ListEntityRecordCatalog,
 )
 

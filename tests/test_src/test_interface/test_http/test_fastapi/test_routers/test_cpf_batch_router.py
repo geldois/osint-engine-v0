@@ -6,20 +6,20 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient, MockTransport, Request, Response
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.infrastructure.providers.kipflow.in_memory_rate_limiter import (
+from osint_engine_v0.infrastructure.providers.kipflow.in_memory_rate_limiter import (
     InMemoryKipFlowRateLimiter,
 )
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
-from osint_engine.interface.http.schemas.batch_schema import BatchCPFResultSchema
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.schemas.batch_schema import BatchCPFResultSchema
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
 
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
     from tests.fixtures.interface import MakeContainer
     from tests.fixtures.persistence import MakeMemStorage
 

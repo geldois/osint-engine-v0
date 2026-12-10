@@ -4,11 +4,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.application.errors.external_credential_error import (
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.application.errors.external_credential_error import (
     ExternalCredentialNotFoundError,
 )
-from osint_engine.application.use_cases.credentials.reveal_credential import (
+from osint_engine_v0.application.use_cases.credentials.reveal_credential import (
     RevealExternalCredential,
 )
 

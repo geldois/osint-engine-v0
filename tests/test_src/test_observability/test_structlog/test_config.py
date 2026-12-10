@@ -11,8 +11,8 @@ from structlog.processors import JSONRenderer
 from structlog.stdlib import get_logger
 from structlog.testing import LogCapture
 
-from osint_engine.observability.context import correlation_id
-from osint_engine.observability.structlog.config import configure_logging
+from osint_engine_v0.observability.context import correlation_id
+from osint_engine_v0.observability.structlog.config import configure_logging
 
 if TYPE_CHECKING:
     from collections.abc import Generator

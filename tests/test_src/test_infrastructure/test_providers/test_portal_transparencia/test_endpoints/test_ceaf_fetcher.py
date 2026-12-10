@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING
 import pytest
 from httpx2 import Request, RequestError, Response
 
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.infrastructure.errors.external_credential_error import (
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.infrastructure.errors.external_credential_error import (
     ExternalCredentialRejectedError,
 )
-from osint_engine.infrastructure.errors.provider_error import ProviderRequestError
+from osint_engine_v0.infrastructure.errors.provider_error import ProviderRequestError
 
 if TYPE_CHECKING:
-    from osint_engine.application.auth.external_credential import ExternalCredential
+    from osint_engine_v0.application.auth.external_credential import ExternalCredential
     from tests.fixtures.providers import MakePortalTransparenciaCEAFFetcher
 
 _CEAF_RECORD_DATA = {

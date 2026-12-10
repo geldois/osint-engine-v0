@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.use_cases.matching.find_possibly_matches import (
+from osint_engine_v0.application.use_cases.matching.find_possibly_matches import (
     FindPossiblyMatches,
 )
-from osint_engine.domain.entities.edges import PossiblyMatches
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.entities.nodes import Company, Person
+from osint_engine_v0.domain.entities.edges import PossiblyMatches
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.nodes import Company, Person
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision

@@ -6,14 +6,14 @@ import pytest
 from httpx2 import ASGITransport, AsyncClient
 from jwt import decode as jwt_decode  # pyright: ignore[reportUnknownVariableType]
 
-from osint_engine.config.croot import build_container
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.config.croot import build_container
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
 
 if TYPE_CHECKING:
     import asyncpg
 
-    from osint_engine.config.container import Policies
-    from osint_engine.config.settings import Settings
+    from osint_engine_v0.config.container import Policies
+    from osint_engine_v0.config.settings import Settings
     from tests.fakes.persistence import FakePgPool
     from tests.fixtures.persistence import MakeMemStorage
 

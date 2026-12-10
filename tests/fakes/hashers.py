@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from typing import override
 
-from osint_engine.application.contracts.hashers.password_hasher import PasswordHasher
+from osint_engine_v0.application.contracts.hashers.password_hasher import PasswordHasher
 
 
 class RecordingPasswordHasher(PasswordHasher):

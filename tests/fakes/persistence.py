@@ -2,18 +2,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Self, override
 
-from osint_engine.infrastructure.persistence.hybrid_uow import HybridUoW
+from osint_engine_v0.infrastructure.persistence.hybrid_uow import HybridUoW
 
 if TYPE_CHECKING:
     from asyncpg import Pool
 
-    from osint_engine.application.revision.policies.revision_merge_policy import (
+    from osint_engine_v0.application.revision.policies.revision_merge_policy import (
         RevisionMergePolicy,
     )
-    from osint_engine.application.revision.policies.revision_selection_policy import (
+    from osint_engine_v0.application.revision.policies.revision_selection_policy import (  # noqa: E501
         RevisionSelectionPolicy,
     )
-    from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
+    from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
 
 
 class RecordingHybridUoW(HybridUoW):

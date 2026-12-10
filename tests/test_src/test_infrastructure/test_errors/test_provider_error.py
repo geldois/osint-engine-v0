@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from osint_engine.infrastructure.errors.provider_error import (
+from osint_engine_v0.infrastructure.errors.provider_error import (
     UnexpectedFieldFormatError,
 )
 

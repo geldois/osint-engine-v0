@@ -8,7 +8,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
 
   app:
-    image: ghcr.io/geldois/osint-engine:${IMAGE_TAG}
+    image: ghcr.io/geldois/osint-engine-v0:${IMAGE_TAG}
     restart: unless-stopped
     depends_on:
       postgres:

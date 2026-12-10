@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )

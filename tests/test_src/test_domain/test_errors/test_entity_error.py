@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from osint_engine.domain.entities.nodes import Company
-from osint_engine.domain.errors.entity_error import EntityInvalidIdentifierError
+from osint_engine_v0.domain.entities.nodes import Company
+from osint_engine_v0.domain.errors.entity_error import EntityInvalidIdentifierError
 
 
 class TestEntityInvalidIdentifierError:

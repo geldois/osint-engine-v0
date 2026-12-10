@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.use_cases.credentials.save_credential import (
+from osint_engine_v0.application.use_cases.credentials.save_credential import (
     SaveExternalCredential,
 )
 

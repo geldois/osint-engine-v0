@@ -6,12 +6,12 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
 from tests.fakes.domain import FakeEdge, FakeMergeableNode, FakeNode
 
 if TYPE_CHECKING:
-    from osint_engine.domain.entities.bases.edge import Edge
-    from osint_engine.domain.entities.bases.node import Node
+    from osint_engine_v0.domain.entities.bases.edge import Edge
+    from osint_engine_v0.domain.entities.bases.node import Node
 
 type MakeFakeEdge = Callable[..., FakeEdge]
 type MakeFakeNode = Callable[..., FakeNode]

@@ -1,11 +1,14 @@
-# OSINT Engine
+# OSINT Engine v0
 
-[![CI](https://github.com/geldois/osint-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/geldois/osint-engine/actions)
-[![Python](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgeldois%2Fosint-engine%2Fmain%2Fpyproject.toml&query=%24.project.requires-python&label=python&color=blue)](https://www.python.org)
+[![CI](https://github.com/geldois/osint-engine-v0/actions/workflows/ci.yml/badge.svg)](https://github.com/geldois/osint-engine-v0/actions)
+[![Python](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgeldois%2Fosint-engine-v0%2Fmain%2Fpyproject.toml&query=%24.project.requires-python&label=python&color=blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Entity relationship graph engine that expands identifiers into a fully traceable network of connections sourced
 exclusively from official public records.
+
+> **This repository is the draft of what runs in production.** The version under constant maintenance is the one in
+> production, which is UNLICENSED; this draft is published under the MIT licence.
 
 ## Overview
 
@@ -349,7 +352,7 @@ already done (e.g. `GET /cpf/{cpf}` repeated by the same user without `force=tru
 
 - **Runtime:** Python (the version in `.python-version`, which the image and CI follow; the package's minimum is
   `requires-python` in `pyproject.toml`), FastAPI, Uvicorn
-- **CLI:** Typer (`osint-engine serve` / `osint-engine migrate up|down`)
+- **CLI:** Typer (`osint-engine-v0 serve` / `osint-engine-v0 migrate up|down`)
 - **Auth:** PyJWT (HS256 access tokens), argon2-cffi (Argon2id password hashing)
 - **Persistence:** PostgreSQL via asyncpg (hand-written queries, sqlc-generated row models for the external
   credentials), golang-migrate (schema migrations), in-memory snapshot store (graph and consumption data)
@@ -416,8 +419,8 @@ See `docs/architecture/application.md`.
 ## Setup
 
 ```bash
-git clone https://github.com/geldois/osint-engine.git
-cd osint-engine
+git clone https://github.com/geldois/osint-engine-v0.git
+cd osint-engine-v0
 ```
 
 ### Linux
@@ -481,17 +484,18 @@ refuses to start without them.
 
 ### Run
 
-`osint-engine migrate` needs the `migrate` CLI on `PATH` (install [mise](https://mise.jdx.dev) and run `mise install`;
-pinned to the same version the Dockerfile uses) and a running Postgres reachable at `DATABASE_URL` — unlike the test
-suite, `serve`/`migrate` don't spin one up for you. `docker-compose.yml` starts a persistent local Postgres matching
-`.env.example`'s credentials, and `osint-engine wait-db` blocks until it actually accepts connections (Postgres reports
-the container as "started" well before it's ready to accept connections — polling avoids a race against it):
+`osint-engine-v0 migrate` needs the `migrate` CLI on `PATH` (install [mise](https://mise.jdx.dev) and run
+`mise install`; pinned to the same version the Dockerfile uses) and a running Postgres reachable at `DATABASE_URL` —
+unlike the test suite, `serve`/`migrate` don't spin one up for you. `docker-compose.yml` starts a persistent local
+Postgres matching `.env.example`'s credentials, and `osint-engine-v0 wait-db` blocks until it actually accepts
+connections (Postgres reports the container as "started" well before it's ready to accept connections — polling avoids a
+race against it):
 
 ```bash
 docker compose up -d
-uv run osint-engine wait-db
-uv run osint-engine migrate up
-uv run osint-engine serve
+uv run osint-engine-v0 wait-db
+uv run osint-engine-v0 migrate up
+uv run osint-engine-v0 serve
 ```
 
 The production image runs this sequence: its entrypoint chains `wait-db`, `migrate up`, then `serve`, so a container

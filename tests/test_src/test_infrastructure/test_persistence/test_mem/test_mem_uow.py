@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.infrastructure.errors.uow_error import (
+from osint_engine_v0.infrastructure.errors.uow_error import (
     UoWAlreadyPreparedError,
     UoWNotPreparedError,
 )

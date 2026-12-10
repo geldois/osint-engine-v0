@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.infrastructure.errors.infrastructure_error import InfrastructureError
+from osint_engine_v0.infrastructure.errors.infrastructure_error import (
+    InfrastructureError,
+)
 
 
 class FakeInfrastructureError(InfrastructureError, error_code="TEST"):

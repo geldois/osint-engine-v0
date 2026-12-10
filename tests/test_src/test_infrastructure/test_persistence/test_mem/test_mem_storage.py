@@ -6,18 +6,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
+from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
 
 if TYPE_CHECKING:
     from uuid import UUID
 
-    from osint_engine.application.consumption.entity_record import EntityRecord
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.bases.edge import Edge
-    from osint_engine.domain.entities.bases.node import Node
-    from osint_engine.domain.entities.graphs import FlattenedGraph
-    from osint_engine.domain.value_objects.pattern_set_id import PatternSetID
-    from osint_engine.domain.value_objects.text_pattern import TextPatternSet
+    from osint_engine_v0.application.consumption.entity_record import EntityRecord
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.bases.edge import Edge
+    from osint_engine_v0.domain.entities.bases.node import Node
+    from osint_engine_v0.domain.entities.graphs import FlattenedGraph
+    from osint_engine_v0.domain.value_objects.pattern_set_id import PatternSetID
+    from osint_engine_v0.domain.value_objects.text_pattern import TextPatternSet
 
 
 class TestMemStorageInitialization:

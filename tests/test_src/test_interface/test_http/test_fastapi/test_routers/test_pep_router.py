@@ -6,21 +6,21 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient, MockTransport, Request, Response
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.application.use_cases.expansion.expand_by_pep import ExpandByPEP
-from osint_engine.infrastructure.providers.portal_transparencia.endpoints.pep_fetcher import (  # noqa: E501
+from osint_engine_v0.application.use_cases.expansion.expand_by_pep import ExpandByPEP
+from osint_engine_v0.infrastructure.providers.portal_transparencia.endpoints.pep_fetcher import (  # noqa: E501
     PortalTransparenciaPEPFetcher,
 )
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
-from osint_engine.interface.http.schemas.graph_schema import GraphSchema
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.schemas.graph_schema import GraphSchema
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
 
-    from osint_engine.config.container import Container
+    from osint_engine_v0.config.container import Container
     from tests.fixtures.interface import MakeContainer
     from tests.fixtures.persistence import MakeMemStorage
 

@@ -5,18 +5,18 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.errors.auth_error import UsernameTakenError
-from osint_engine.application.use_cases.authentication.authenticate_user import (
+from osint_engine_v0.application.errors.auth_error import UsernameTakenError
+from osint_engine_v0.application.use_cases.authentication.authenticate_user import (
     AuthenticateUser,
 )
-from osint_engine.application.use_cases.authentication.register_user import (
+from osint_engine_v0.application.use_cases.authentication.register_user import (
     RegisterUser,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from osint_engine.infrastructure.hashers.argon2_password_hasher import (
+    from osint_engine_v0.infrastructure.hashers.argon2_password_hasher import (
         Argon2PasswordHasher,
     )
     from tests.fakes.persistence import FakePgPool, RecordingHybridUoW

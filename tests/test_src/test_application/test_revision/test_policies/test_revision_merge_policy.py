@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.errors.revision_error import EntityIDMismatchError
-from osint_engine.application.revision.policies.revision_merge_policy import (
+from osint_engine_v0.application.errors.revision_error import EntityIDMismatchError
+from osint_engine_v0.application.revision.policies.revision_merge_policy import (
     keep_incoming_policy,
     merge_by_filled_fields_policy,
 )
-from osint_engine.domain.entities.nodes import Company
+from osint_engine_v0.domain.entities.nodes import Company
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision

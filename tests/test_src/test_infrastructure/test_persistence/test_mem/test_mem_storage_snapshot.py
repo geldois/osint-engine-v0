@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from osint_engine.infrastructure.persistence.mem.mem_storage import (
+from osint_engine_v0.infrastructure.persistence.mem.mem_storage import (
     MemStorage,
     MemStorageSnapshot,
 )

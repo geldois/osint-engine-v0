@@ -7,10 +7,10 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.application.use_cases.history.list_edge_history import (
+from osint_engine_v0.application.use_cases.history.list_edge_history import (
     ListEdgeHistory,
 )
-from osint_engine.domain.entities.edges import PossiblyMatches
+from osint_engine_v0.domain.entities.edges import PossiblyMatches
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision

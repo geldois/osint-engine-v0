@@ -4,22 +4,22 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from osint_engine.application.use_cases.history.list_graph_catalog import (
+from osint_engine_v0.application.use_cases.history.list_graph_catalog import (
     GraphCatalogEntry,
 )
-from osint_engine.domain.entities.edges import CnaeClassifiesCompany, CompanyHasCnae
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.entities.nodes import Cnae, Company
-from osint_engine.interface.http.presenters.graph_presenter import (
+from osint_engine_v0.domain.entities.edges import CnaeClassifiesCompany, CompanyHasCnae
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.nodes import Cnae, Company
+from osint_engine_v0.interface.http.presenters.graph_presenter import (
     graph_catalog_to_schema,
     graph_to_schema,
     revision_to_schema,
 )
-from osint_engine.interface.http.schemas.edge_schema import (
+from osint_engine_v0.interface.http.schemas.edge_schema import (
     CnaeClassifiesCompanySchema,
     CompanyHasCnaeSchema,
 )
-from osint_engine.interface.http.schemas.node_schema import CnaeSchema, CompanySchema
+from osint_engine_v0.interface.http.schemas.node_schema import CnaeSchema, CompanySchema
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision

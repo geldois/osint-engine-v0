@@ -1,5 +1,5 @@
 [project]
-name = "osint-engine"
+name = "osint-engine-v0"
 version = "1.9.0"
 description = "Entity relationship graph engine that expands identifiers into a fully traceable network of connections sourced exclusively from official public records"
 readme = "README.md"
@@ -26,10 +26,10 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/geldois/osint-engine"
+Repository = "https://github.com/geldois/osint-engine-v0"
 
 [project.scripts]
-osint-engine = "osint_engine.interface.cli.typer.typer_app:main"
+osint-engine-v0 = "osint_engine_v0.interface.cli.typer.typer_app:main"
 
 [dependency-groups]
 dev = [
@@ -82,15 +82,15 @@ fail_under = 97
 show_missing = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/osint_engine"]
+packages = ["src/osint_engine_v0"]
 
 [tool.importlinter]
-root_package = "osint_engine"
+root_package = "osint_engine_v0"
 
 [[tool.importlinter.contracts]]
 name = "Clean Architecture layers"
 type = "layers"
-containers = ["osint_engine"]
+containers = ["osint_engine_v0"]
 layers = [
   "__main__",
   "interface",
@@ -104,8 +104,8 @@ exhaustive = true
 [[tool.importlinter.contracts]]
 name = "Interface never reaches infrastructure directly"
 type = "forbidden"
-source_modules = ["osint_engine.interface"]
-forbidden_modules = ["osint_engine.infrastructure"]
+source_modules = ["osint_engine_v0.interface"]
+forbidden_modules = ["osint_engine_v0.infrastructure"]
 allow_indirect_imports = true
 
 [tool.pytest.ini_options]

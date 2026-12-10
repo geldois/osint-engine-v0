@@ -30,7 +30,7 @@ systemctl enable --now docker
 systemctl enable --now fail2ban
 
 echo 'Unattended-Upgrade::Automatic-Reboot "false";' \
-  >/etc/apt/apt.conf.d/51unattended-upgrades-osint-engine
+  >/etc/apt/apt.conf.d/51unattended-upgrades-osint-engine-v0
 
 mkdir -p /etc/docker
 cat >/etc/docker/daemon.json <<'EOF'
@@ -41,21 +41,21 @@ cat >/etc/docker/daemon.json <<'EOF'
 EOF
 systemctl restart docker
 
-git clone https://github.com/geldois/osint-engine.git /opt/osint-engine
-chown -R ubuntu:ubuntu /opt/osint-engine
-cd /opt/osint-engine
+git clone https://github.com/geldois/osint-engine-v0.git /opt/osint-engine-v0
+chown -R ubuntu:ubuntu /opt/osint-engine-v0
+cd /opt/osint-engine-v0
 
 POSTGRES_PASSWORD_GENERATED=$(openssl rand -hex 32)
 FERNET_KEY_GENERATED=$(openssl rand -base64 32 | tr '+/' '-_')
 cat >.env <<EOF
 SECRET_KEY=$(openssl rand -hex 32)
 EXTERNAL_CREDENTIAL_ENCRYPTION_KEY=${FERNET_KEY_GENERATED}
-POSTGRES_USER=osint_engine
+POSTGRES_USER=osint_engine_v0
 POSTGRES_PASSWORD=${POSTGRES_PASSWORD_GENERATED}
-POSTGRES_DB=osint_engine
-DATABASE_URL=postgresql://osint_engine:${POSTGRES_PASSWORD_GENERATED}@postgres:5432/osint_engine?sslmode=disable
+POSTGRES_DB=osint_engine_v0
+DATABASE_URL=postgresql://osint_engine_v0:${POSTGRES_PASSWORD_GENERATED}@postgres:5432/osint_engine_v0?sslmode=disable
 CORS_ORIGINS=https://osint-studio.duckdns.org
-API_DOMAIN=osint-engine.duckdns.org
+API_DOMAIN=osint-engine-v0.duckdns.org
 IMAGE_TAG=
 EOF
 chown ubuntu:ubuntu .env

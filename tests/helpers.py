@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from osint_engine.domain.services.normalization import normalize_masked_document
+from osint_engine_v0.domain.services.normalization import normalize_masked_document
 
 
 def masked_overlapping_cpf(*, real_cpf: str) -> str:

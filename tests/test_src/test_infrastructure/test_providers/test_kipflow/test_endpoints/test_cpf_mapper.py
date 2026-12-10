@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from osint_engine.domain.entities.nodes import Person
-from osint_engine.infrastructure.providers.kipflow.endpoints.cpf_mapper import (
+from osint_engine_v0.domain.entities.nodes import Person
+from osint_engine_v0.infrastructure.providers.kipflow.endpoints.cpf_mapper import (
     _map_person,  # pyright: ignore[reportPrivateUsage]
     map_graph,
 )

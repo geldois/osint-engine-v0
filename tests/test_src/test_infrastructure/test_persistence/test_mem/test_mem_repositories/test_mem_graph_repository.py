@@ -6,8 +6,8 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.errors.entity_error import EntityNotFoundError
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.errors.entity_error import EntityNotFoundError
 
 if TYPE_CHECKING:
     from tests.fixtures.application import MakeEntityRevision

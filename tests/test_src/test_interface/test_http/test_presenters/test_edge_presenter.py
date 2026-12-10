@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.domain.entities.edges import (
     AddressMentionedInText,
     CompanyHasCnae,
     CompanyHasEmail,
@@ -27,7 +27,7 @@ from osint_engine.domain.entities.edges import (
     PersonResideAt,
     PossiblyMatches,
 )
-from osint_engine.domain.entities.nodes import (
+from osint_engine_v0.domain.entities.nodes import (
     AddressID,
     CnaeID,
     CompanyID,
@@ -39,13 +39,13 @@ from osint_engine.domain.entities.nodes import (
     SanctionID,
     TextSourceID,
 )
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
-from osint_engine.interface.http.errors.schema_error import UnmappedTypeSchemaError
-from osint_engine.interface.http.presenters.edge_presenter import (
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.interface.http.errors.schema_error import UnmappedTypeSchemaError
+from osint_engine_v0.interface.http.presenters.edge_presenter import (
     edge_history_to_schema,
     edge_to_schema,
 )
-from osint_engine.interface.http.schemas.edge_schema import (
+from osint_engine_v0.interface.http.schemas.edge_schema import (
     AddressMentionedInTextSchema,
     CompanyHasCnaeSchema,
     CompanyHasEmailSchema,
@@ -65,8 +65,8 @@ from osint_engine.interface.http.schemas.edge_schema import (
 )
 
 if TYPE_CHECKING:
-    from osint_engine.domain.entities.bases.edge import Edge
-    from osint_engine.interface.http.schemas.revision_schema import RevisionSchema
+    from osint_engine_v0.domain.entities.bases.edge import Edge
+    from osint_engine_v0.interface.http.schemas.revision_schema import RevisionSchema
     from tests.fixtures.application import MakeEntityRevision
     from tests.fixtures.domain import MakeFakeEdge
 

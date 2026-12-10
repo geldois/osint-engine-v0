@@ -6,10 +6,10 @@ plugins:
       sha256: fbedae96b5ecae2380a70fb5b925fd4bff58a6cfb1f3140375d098fbab7b3a3c
 sql:
   - schema: "migrations"
-    queries: "src/osint_engine/infrastructure/persistence/pg/queries"
+    queries: "src/osint_engine_v0/infrastructure/persistence/pg/queries"
     engine: postgresql
     codegen:
-      - out: src/osint_engine/infrastructure/persistence/pg/generated
+      - out: src/osint_engine_v0/infrastructure/persistence/pg/generated
         plugin: py
         options:
           package: external_credentials

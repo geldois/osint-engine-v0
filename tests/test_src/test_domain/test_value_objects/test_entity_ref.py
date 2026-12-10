@@ -4,8 +4,8 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.domain.errors.entity_error import EntityRefMismatchError
-from osint_engine.domain.value_objects.entity_ref import EntityRef
+from osint_engine_v0.domain.errors.entity_error import EntityRefMismatchError
+from osint_engine_v0.domain.value_objects.entity_ref import EntityRef
 from tests.fakes.domain import FakeMergeableNode, FakeNode
 
 

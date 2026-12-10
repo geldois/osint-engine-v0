@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.application.use_cases.history.list_node_history import (
+from osint_engine_v0.application.use_cases.history.list_node_history import (
     ListNodeHistory,
 )
 

@@ -6,19 +6,19 @@ from uuid import UUID, uuid4
 import pytest
 from hypothesis import HealthCheck, given, settings, strategies
 
-from osint_engine.domain.entities.bases.edge import Edge
-from osint_engine.domain.entities.bases.entity import Entity
-from osint_engine.domain.entities.bases.graph import Graph
-from osint_engine.domain.entities.bases.node import Node
-from osint_engine.domain.entities.graphs import CompositeGraph, FlattenedGraph
-from osint_engine.domain.errors.graph_error import (
+from osint_engine_v0.domain.entities.bases.edge import Edge
+from osint_engine_v0.domain.entities.bases.entity import Entity
+from osint_engine_v0.domain.entities.bases.graph import Graph
+from osint_engine_v0.domain.entities.bases.node import Node
+from osint_engine_v0.domain.entities.graphs import CompositeGraph, FlattenedGraph
+from osint_engine_v0.domain.errors.graph_error import (
     GraphBrokenInversionError,
     GraphDuplicateEntityError,
     GraphHasNoNodesError,
     GraphInconsistentError,
     GraphRootNotInNodesError,
 )
-from osint_engine.domain.value_objects.entity_ref import EntityRef
+from osint_engine_v0.domain.value_objects.entity_ref import EntityRef
 from tests.fakes.domain import (
     TEST_NODE,
     FakeDefaultEdge,

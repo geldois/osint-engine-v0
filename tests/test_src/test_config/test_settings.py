@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.config.settings import Settings
+from osint_engine_v0.config.settings import Settings
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -7,31 +7,31 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.application.auth.user import User
-from osint_engine.application.consumption.entity_record import EntityRecord
-from osint_engine.application.revision.entity_revision import EntityRevision
-from osint_engine.application.revision.policies.revision_merge_policy import (
+from osint_engine_v0.application.auth.user import User
+from osint_engine_v0.application.consumption.entity_record import EntityRecord
+from osint_engine_v0.application.revision.entity_revision import EntityRevision
+from osint_engine_v0.application.revision.policies.revision_merge_policy import (
     keep_incoming_policy,
 )
-from osint_engine.application.revision.policies.revision_selection_policy import (
+from osint_engine_v0.application.revision.policies.revision_selection_policy import (
     select_current_by_newest_fetched,
 )
-from osint_engine.config.container import Policies
-from osint_engine.domain.entities.bases.entity import Entity
+from osint_engine_v0.config.container import Policies
+from osint_engine_v0.domain.entities.bases.entity import Entity
 
 if TYPE_CHECKING:
-    from osint_engine.application.consumption.entity_record import ConsumptionOutcome
-    from osint_engine.application.revision.policies.revision_merge_policy import (
+    from osint_engine_v0.application.consumption.entity_record import ConsumptionOutcome
+    from osint_engine_v0.application.revision.policies.revision_merge_policy import (
         RevisionMergePolicy,
     )
-    from osint_engine.application.revision.policies.revision_selection_policy import (
+    from osint_engine_v0.application.revision.policies.revision_selection_policy import (  # noqa: E501
         RevisionSelectionPolicy,
     )
-    from osint_engine.domain.value_objects.entity_ref import EntityRef
+    from osint_engine_v0.domain.value_objects.entity_ref import EntityRef
 
 
 class MakeEntityRevision(Protocol):

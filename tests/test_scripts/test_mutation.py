@@ -117,7 +117,7 @@ def test_each_layer_config_mutates_its_own_layer() -> None:
     for layer in mutation.layers():
         config = cast("dict[str, dict[str, str]]", _toml(f"cosmic-ray.{layer}.toml"))
 
-        assert config["cosmic-ray"]["module-path"] == f"src/osint_engine/{layer}"
+        assert config["cosmic-ray"]["module-path"] == f"src/osint_engine_v0/{layer}"
         assert f"tests/test_src/test_{layer}" in config["cosmic-ray"]["test-command"]
 
 

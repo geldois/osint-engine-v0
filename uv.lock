@@ -1221,7 +1221,7 @@ wheels = [
 ]
 
 [[package]]
-name = "osint-engine"
+name = "osint-engine-v0"
 version = "1.9.0"
 source = { editable = "." }
 dependencies = [

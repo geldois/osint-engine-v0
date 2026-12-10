@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from osint_engine.application.text_ingestion.extraction import extract_matches
-from osint_engine.domain.entities.nodes import Company, Person
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.application.text_ingestion.extraction import extract_matches
+from osint_engine_v0.domain.entities.nodes import Company, Person
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
 
 _VALID_CPF = "11144477735"
 _VALID_CNPJ = "11222333000181"

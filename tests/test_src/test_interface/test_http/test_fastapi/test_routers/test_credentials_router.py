@@ -6,14 +6,14 @@ import pytest
 import pytest_asyncio
 from httpx2 import ASGITransport, AsyncClient
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
 
-    from osint_engine.config.container import Container
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.config.container import Container
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
 
 
 @pytest_asyncio.fixture(loop_scope="session")

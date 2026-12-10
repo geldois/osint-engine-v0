@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from httpx2 import ASGITransport, AsyncClient
 
-from osint_engine.interface.http.fastapi.fastapi_app import build_fastapi_app
+from osint_engine_v0.interface.http.fastapi.fastapi_app import build_fastapi_app
 
 if TYPE_CHECKING:
     from asyncpg import Pool

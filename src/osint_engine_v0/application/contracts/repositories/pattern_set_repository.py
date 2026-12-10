@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from osint_engine_v0.domain.value_objects.text_pattern import (
+        TextPatternName,
+        TextPatternSet,
+    )
+
+
+class PatternSetRepository(ABC):
+    @abstractmethod
+    async def list_bundles(self) -> tuple[TextPatternSet, ...]:
+        raise NotImplementedError
+
+    @abstractmethod
+    async def resolve(self, *, names: frozenset[str]) -> frozenset[TextPatternName]:
+        raise NotImplementedError

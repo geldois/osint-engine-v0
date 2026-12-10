@@ -4,11 +4,11 @@ from typing import Protocol
 
 import pytest
 
-from osint_engine.config.settings import Settings
-from osint_engine.infrastructure.hashers.argon2_password_hasher import (
+from osint_engine_v0.config.settings import Settings
+from osint_engine_v0.infrastructure.hashers.argon2_password_hasher import (
     Argon2PasswordHasher,
 )
-from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
 from tests.fakes.hashers import RecordingPasswordHasher
 
 

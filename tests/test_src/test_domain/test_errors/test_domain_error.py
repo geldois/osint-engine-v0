@@ -1,6 +1,6 @@
 import pytest
 
-from osint_engine.domain.errors.domain_error import (
+from osint_engine_v0.domain.errors.domain_error import (
     DomainError,
     MissingErrorIdentityContractError,
 )

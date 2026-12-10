@@ -4,19 +4,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.errors.text_ingestion_error import (
+from osint_engine_v0.application.errors.text_ingestion_error import (
     NoPatternMatchedError,
     UnknownPatternNameError,
 )
-from osint_engine.application.use_cases.text_ingestion.ingest_text import IngestText
-from osint_engine.domain.entities.edges import (
+from osint_engine_v0.application.use_cases.text_ingestion.ingest_text import IngestText
+from osint_engine_v0.domain.entities.edges import (
     AddressMentionedInText,
     CompanyMentionedInText,
     PersonMentionedInText,
 )
-from osint_engine.domain.entities.nodes import Address, Company, Person, TextSource
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
-from osint_engine.infrastructure.persistence.mem.default_pattern_sets import (
+from osint_engine_v0.domain.entities.nodes import Address, Company, Person, TextSource
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.infrastructure.persistence.mem.default_pattern_sets import (
     BRAZILIAN_DOCUMENTS_V1,
 )
 

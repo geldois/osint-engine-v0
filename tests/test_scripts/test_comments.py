@@ -150,7 +150,7 @@ def test_pragma_word_inside_ordinary_comment_is_still_flagged() -> None:
 @pytest.mark.parametrize(
     "rel",
     [
-        "src/osint_engine/x.py",
+        "src/osint_engine_v0/x.py",
         "migrations/001.sql",
         ".githooks/pre-commit",
         "pyproject.toml",
@@ -170,7 +170,7 @@ def test_is_scanned_covers_every_file_not_excluded(rel: str) -> None:
 @pytest.mark.parametrize(
     "rel",
     [
-        "src/osint_engine/infrastructure/persistence/pg/generated/models.py",
+        "src/osint_engine_v0/infrastructure/persistence/pg/generated/models.py",
         "README.md",
         "dprint.json",
         "uv.lock",

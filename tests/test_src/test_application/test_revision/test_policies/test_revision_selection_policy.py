@@ -5,8 +5,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.errors.revision_error import EmptyRevisionSelectionError
-from osint_engine.application.revision.policies.revision_selection_policy import (
+from osint_engine_v0.application.errors.revision_error import (
+    EmptyRevisionSelectionError,
+)
+from osint_engine_v0.application.revision.policies.revision_selection_policy import (
     select_current_by_newest_fetched,
 )
 

@@ -7,24 +7,24 @@ import pytest
 import pytest_asyncio
 from httpx2 import AsyncClient
 
-from osint_engine.application.revision.policies.revision_merge_policy import (
+from osint_engine_v0.application.revision.policies.revision_merge_policy import (
     keep_incoming_policy,
 )
-from osint_engine.application.revision.policies.revision_selection_policy import (
+from osint_engine_v0.application.revision.policies.revision_selection_policy import (
     select_current_by_newest_fetched,
 )
-from osint_engine.config.container import Policies
-from osint_engine.config.croot import build_container
-from osint_engine.domain.entities.bases.entity import Entity
-from osint_engine.infrastructure.persistence.hybrid_uow import HybridUoW
+from osint_engine_v0.config.container import Policies
+from osint_engine_v0.config.croot import build_container
+from osint_engine_v0.domain.entities.bases.entity import Entity
+from osint_engine_v0.infrastructure.persistence.hybrid_uow import HybridUoW
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from asyncpg import Pool
 
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.config.settings import Settings
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.config.settings import Settings
     from tests.fixtures.application import MakeEntityRecord, MakeUser
     from tests.fixtures.persistence import MakeMemStorage
 

@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from osint_engine.domain.value_objects.entity_ref import EntityRef
-from osint_engine.interface.http.presenters.entity_record_presenter import (
+from osint_engine_v0.domain.value_objects.entity_ref import EntityRef
+from osint_engine_v0.interface.http.presenters.entity_record_presenter import (
     entity_record_to_schema,
 )
-from osint_engine.interface.http.schemas.entity_record_schema import (
+from osint_engine_v0.interface.http.schemas.entity_record_schema import (
     EntityRecordSchema,
 )
 from tests.fakes.domain import FakeNode

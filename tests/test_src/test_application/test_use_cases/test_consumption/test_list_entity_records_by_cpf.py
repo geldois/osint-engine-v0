@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.use_cases.consumption.list_entity_records_by_cpf import (
+from osint_engine_v0.application.use_cases.consumption.list_entity_records_by_cpf import (  # noqa: E501
     ListEntityRecordsByCPF,
 )
-from osint_engine.domain.entities.nodes import Person
+from osint_engine_v0.domain.entities.nodes import Person
 
 if TYPE_CHECKING:
     from uuid import UUID

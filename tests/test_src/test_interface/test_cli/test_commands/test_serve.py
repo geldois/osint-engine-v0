@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from osint_engine.config.settings import Settings
-from osint_engine.interface.cli.commands import serve
+from osint_engine_v0.config.settings import Settings
+from osint_engine_v0.interface.cli.commands import serve
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from fastapi import FastAPI
     from httpx2 import AsyncClient
 
-    from osint_engine.config.container import Container
+    from osint_engine_v0.config.container import Container
 
 
 class _AsyncResource[Resource]:

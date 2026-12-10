@@ -6,16 +6,16 @@ import pytest
 from fastapi import HTTPException, Response
 from starlette.requests import Request
 
-from osint_engine.interface.errors.rate_limit_error import RateLimitExceededError
-from osint_engine.interface.http.fastapi.rate_limit import (
+from osint_engine_v0.interface.errors.rate_limit_error import RateLimitExceededError
+from osint_engine_v0.interface.http.fastapi.rate_limit import (
     _translate_rate_limit_error,  # pyright: ignore[reportPrivateUsage]
     build_shared_rate_limit,
     build_user_bucket_key,
 )
 
 if TYPE_CHECKING:
-    from osint_engine.config.container import Container
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.config.container import Container
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
 
 
 def _request(*, authorization: str | None) -> Request:

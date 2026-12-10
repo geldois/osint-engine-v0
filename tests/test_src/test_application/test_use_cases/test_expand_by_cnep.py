@@ -4,18 +4,18 @@ from typing import TYPE_CHECKING, override
 
 import pytest
 
-from osint_engine.application.errors.entity_fetch_error import AlreadyFetchedError
-from osint_engine.application.errors.external_credential_error import (
+from osint_engine_v0.application.errors.entity_fetch_error import AlreadyFetchedError
+from osint_engine_v0.application.errors.external_credential_error import (
     ExternalCredentialNotFoundError,
 )
-from osint_engine.application.use_cases.expansion.expand_by_cnep import ExpandByCNEP
-from osint_engine.domain.entities.nodes import Company
+from osint_engine_v0.application.use_cases.expansion.expand_by_cnep import ExpandByCNEP
+from osint_engine_v0.domain.entities.nodes import Company
 from tests.fakes.fetchers import FakeCNEPFetcher
 
 if TYPE_CHECKING:
-    from osint_engine.application.auth.external_credential import ExternalCredential
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.application.auth.external_credential import ExternalCredential
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
     from tests.fixtures.application import (
         MakeEntityRecord,
         MakeEntityRevision,

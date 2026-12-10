@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
-from osint_engine.infrastructure.persistence.mem.repositories.mem_external_credential_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_external_credential_repository import (  # noqa: E501
     MemExternalCredentialRepository,
 )
 

@@ -4,12 +4,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.infrastructure.errors.token_error import InvalidTokenError
-from osint_engine.interface.http.fastapi.dependencies.jwt_guard import build_jwt_guard
+from osint_engine_v0.infrastructure.errors.token_error import InvalidTokenError
+from osint_engine_v0.interface.http.fastapi.dependencies.jwt_guard import (
+    build_jwt_guard,
+)
 
 if TYPE_CHECKING:
-    from osint_engine.config.container import Container
-    from osint_engine.infrastructure.services.pyjwt_service import PyJWTService
+    from osint_engine_v0.config.container import Container
+    from osint_engine_v0.infrastructure.services.pyjwt_service import PyJWTService
 
 
 class TestJwtGuardWithValidToken:

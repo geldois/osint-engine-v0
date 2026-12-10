@@ -3,10 +3,10 @@ from __future__ import annotations
 from typing import NewType, override
 from uuid import UUID
 
-from osint_engine.domain.entities.bases.edge import Edge
-from osint_engine.domain.entities.bases.entity import Entity
-from osint_engine.domain.entities.bases.node import Node
-from osint_engine.domain.value_objects.entity_namespace import EntityNAMESPACE
+from osint_engine_v0.domain.entities.bases.edge import Edge
+from osint_engine_v0.domain.entities.bases.entity import Entity
+from osint_engine_v0.domain.entities.bases.node import Node
+from osint_engine_v0.domain.value_objects.entity_namespace import EntityNAMESPACE
 
 FakeEntityID = NewType("FakeEntityID", UUID)
 FakeEdgeID = NewType("FakeEdgeID", UUID)

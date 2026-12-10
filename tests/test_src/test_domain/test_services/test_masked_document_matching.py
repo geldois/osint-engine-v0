@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from osint_engine.domain.services.masked_document_matching import (
+from osint_engine_v0.domain.services.masked_document_matching import (
     masked_document_overlap,
 )
 

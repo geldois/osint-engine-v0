@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from osint_engine.domain.value_objects.entity_namespace import EntityNAMESPACE
+from osint_engine_v0.domain.value_objects.entity_namespace import EntityNAMESPACE
 
 
 class TestEntityNamespaceContract:

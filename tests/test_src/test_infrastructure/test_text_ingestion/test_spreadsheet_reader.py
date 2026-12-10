@@ -8,16 +8,16 @@ import zipfile
 import pytest
 from openpyxl import Workbook
 
-from osint_engine.application.errors.spreadsheet_ingestion_error import (
+from osint_engine_v0.application.errors.spreadsheet_ingestion_error import (
     FieldTooLargeError,
     FileTooLargeError,
     MalformedSpreadsheetError,
     TooManyRowsError,
     UnsupportedFileTypeError,
 )
-from osint_engine.domain.value_objects.text_pattern import TextPatternName
-from osint_engine.infrastructure.text_ingestion import spreadsheet_reader
-from osint_engine.infrastructure.text_ingestion.spreadsheet_reader import (
+from osint_engine_v0.domain.value_objects.text_pattern import TextPatternName
+from osint_engine_v0.infrastructure.text_ingestion import spreadsheet_reader
+from osint_engine_v0.infrastructure.text_ingestion.spreadsheet_reader import (
     read_spreadsheet_text,
 )
 

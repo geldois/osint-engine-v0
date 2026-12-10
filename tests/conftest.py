@@ -24,9 +24,9 @@ pytest_plugins = [
 
 set_hypothesis_home_dir(".cache/hypothesis")
 hypothesis_settings.register_profile(
-    "osint_engine", database=DirectoryBasedExampleDatabase(".cache/hypothesis")
+    "osint_engine_v0", database=DirectoryBasedExampleDatabase(".cache/hypothesis")
 )
-hypothesis_settings.load_profile("osint_engine")
+hypothesis_settings.load_profile("osint_engine_v0")
 
 
 @pytest.hookimpl(wrapper=True)

@@ -6,18 +6,18 @@ from inspect import isabstract
 
 import pytest
 
-from osint_engine.application.contracts.use_case import (
+from osint_engine_v0.application.contracts.use_case import (
     Query,
     UseCase,
     UseCaseBilling,
     UseCaseRegistry,
 )
-from osint_engine.application.errors.use_case_registry_error import (
+from osint_engine_v0.application.errors.use_case_registry_error import (
     DuplicateUseCaseRegistrationError,
     UnregisteredUseCaseError,
 )
-from osint_engine.application.use_cases import expansion as expansion_package
-from osint_engine.application.use_cases.expansion.expand_by_cpf_batch import (
+from osint_engine_v0.application.use_cases import expansion as expansion_package
+from osint_engine_v0.application.use_cases.expansion.expand_by_cpf_batch import (
     EstimateCPFBatch,
     ExpandByCPFBatch,
 )

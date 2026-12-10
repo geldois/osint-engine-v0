@@ -5,11 +5,11 @@ from typing import Union
 
 import pytest
 
-from osint_engine.infrastructure.errors.provider_error import (
+from osint_engine_v0.infrastructure.errors.provider_error import (
     UnexpectedFieldTypeError,
     UnexpectedPayloadError,
 )
-from osint_engine.infrastructure.providers.payload import (
+from osint_engine_v0.infrastructure.providers.payload import (
     Payload,
     _runtime_type,  # pyright: ignore[reportPrivateUsage]
 )

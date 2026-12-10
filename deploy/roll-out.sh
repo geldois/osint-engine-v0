@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-cd /opt/osint-engine
+cd /opt/osint-engine-v0
 git fetch --quiet origin
 git reset --hard "$SHA"
 export IMAGE_TAG="$SHA"

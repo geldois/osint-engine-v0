@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from cryptography.fernet import Fernet
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.infrastructure.persistence.pg.repositories.pg_external_credential_repository import (  # noqa: E501
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.infrastructure.persistence.pg.repositories.pg_external_credential_repository import (  # noqa: E501
     PgExternalCredentialRepository,
 )
 

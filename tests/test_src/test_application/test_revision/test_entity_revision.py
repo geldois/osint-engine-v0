@@ -6,13 +6,13 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from osint_engine.application.errors.revision_error import (
+from osint_engine_v0.application.errors.revision_error import (
     EmptyProviderError,
     NonUTCAttributeError,
 )
-from osint_engine.application.revision.entity_revision import EntityRevision
-from osint_engine.domain.entities.nodes import Person
-from osint_engine.domain.value_objects.entity_ref import EntityRef
+from osint_engine_v0.application.revision.entity_revision import EntityRevision
+from osint_engine_v0.domain.entities.nodes import Person
+from osint_engine_v0.domain.value_objects.entity_ref import EntityRef
 from tests.fakes.domain import FakeNode
 
 _NODE = FakeNode(content="entity-revision-subject")

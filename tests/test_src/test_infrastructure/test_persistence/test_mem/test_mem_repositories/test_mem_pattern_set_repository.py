@@ -4,15 +4,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.application.errors.text_ingestion_error import (
+from osint_engine_v0.application.errors.text_ingestion_error import (
     UnknownPatternNameError,
 )
-from osint_engine.domain.value_objects.pattern_set_id import PatternSetID
-from osint_engine.domain.value_objects.text_pattern import (
+from osint_engine_v0.domain.value_objects.pattern_set_id import PatternSetID
+from osint_engine_v0.domain.value_objects.text_pattern import (
     TextPatternName,
     TextPatternSet,
 )
-from osint_engine.infrastructure.persistence.mem.repositories.mem_pattern_set_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_pattern_set_repository import (  # noqa: E501
     MemPatternSetRepository,
 )
 

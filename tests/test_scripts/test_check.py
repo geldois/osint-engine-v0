@@ -19,7 +19,7 @@ def _python_gate(*, name: str, source: str) -> Gate:
 def test_missing_tool_is_a_failure_not_a_skip(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    gate = Gate("ghost", ("osint-engine-nonexistent-binary",))
+    gate = Gate("ghost", ("osint-engine-v0-nonexistent-binary",))
 
     outcome = _run_gate(gate, Path.cwd(), dict(os.environ))
 

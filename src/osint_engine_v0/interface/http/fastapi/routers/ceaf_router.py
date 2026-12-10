@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from fastapi import APIRouter, Depends
+
+from osint_engine_v0.interface.http.fastapi.dependencies.jwt_guard import (
+    build_jwt_guard,
+)
+from osint_engine_v0.interface.http.fastapi.rate_limit import build_expansion_rate_limit
+from osint_engine_v0.interface.http.fastapi.routers.handlers.get.get_ceaf import (
+    build_get_ceaf_handler,
+)
+
+if TYPE_CHECKING:
+    from osint_engine_v0.config.container import Container
+
+
+def build_ceaf_router(*, container: Container) -> APIRouter:
+    jwt_guard = build_jwt_guard(container=container)
+    rate_limit = build_expansion_rate_limit(container=container, scope="ceaf")
+
+    router = APIRouter(
+        prefix="/ceaf", dependencies=[Depends(jwt_guard), Depends(rate_limit)]
+    )
+
+    router.get(path="/{cpf:path}", response_model=None)(
+        build_get_ceaf_handler(container=container)
+    )
+
+    return router

@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.domain.errors.entity_error import EntityNotFoundError
+from osint_engine_v0.domain.errors.entity_error import EntityNotFoundError
 from tests.fakes.domain import FakeDefaultEdge, FakeVersionedEdge
 
 if TYPE_CHECKING:

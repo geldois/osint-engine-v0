@@ -5,9 +5,9 @@ from subprocess import CompletedProcess
 import pytest
 from typer.testing import CliRunner
 
-from osint_engine.config.settings import Settings
-from osint_engine.interface.cli.commands import migrate
-from osint_engine.interface.cli.typer import typer_app
+from osint_engine_v0.config.settings import Settings
+from osint_engine_v0.interface.cli.commands import migrate
+from osint_engine_v0.interface.cli.typer import typer_app
 
 
 @pytest.fixture

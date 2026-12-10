@@ -4,14 +4,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.domain.entities.nodes import Address
-from osint_engine.infrastructure.providers.brasilapi.endpoints.cep_v2_mapper import (
+from osint_engine_v0.domain.entities.nodes import Address
+from osint_engine_v0.infrastructure.providers.brasilapi.endpoints.cep_v2_mapper import (
     map_address,
 )
 from tests.data.brasilapi import CEP_DATA, NUMBER
 
 if TYPE_CHECKING:
-    from osint_engine.infrastructure.providers.payload import Payload
+    from osint_engine_v0.infrastructure.providers.payload import Payload
     from tests.fixtures.providers import MakePayload
 
 

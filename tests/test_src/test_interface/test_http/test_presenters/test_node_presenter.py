@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.domain.entities.nodes import (
+from osint_engine_v0.domain.entities.nodes import (
     Address,
     Cnae,
     Company,
@@ -15,12 +15,12 @@ from osint_engine.domain.entities.nodes import (
     Sanction,
     TextSource,
 )
-from osint_engine.interface.http.errors.schema_error import UnmappedTypeSchemaError
-from osint_engine.interface.http.presenters.node_presenter import (
+from osint_engine_v0.interface.http.errors.schema_error import UnmappedTypeSchemaError
+from osint_engine_v0.interface.http.presenters.node_presenter import (
     node_history_to_schema,
     node_to_schema,
 )
-from osint_engine.interface.http.schemas.node_schema import (
+from osint_engine_v0.interface.http.schemas.node_schema import (
     AddressSchema,
     CnaeSchema,
     CompanySchema,
@@ -35,8 +35,8 @@ from osint_engine.interface.http.schemas.node_schema import (
 if TYPE_CHECKING:
     from uuid import UUID
 
-    from osint_engine.domain.entities.bases.node import Node
-    from osint_engine.interface.http.schemas.revision_schema import RevisionSchema
+    from osint_engine_v0.domain.entities.bases.node import Node
+    from osint_engine_v0.interface.http.schemas.revision_schema import RevisionSchema
     from tests.fixtures.application import MakeEntityRevision
     from tests.fixtures.domain import MakeFakeNode
 

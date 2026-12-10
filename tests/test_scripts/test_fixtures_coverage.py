@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 _ROOT = Path(__file__).parents[2]
-_PROVIDERS = _ROOT / "src" / "osint_engine" / "infrastructure" / "providers"
+_PROVIDERS = _ROOT / "src" / "osint_engine_v0" / "infrastructure" / "providers"
 _URL_SUFFIX = re.compile(r'url_suffix="([^"]+)"')
 _PAID_PROVIDER = "kipflow"
 _FETCHERS = sorted(

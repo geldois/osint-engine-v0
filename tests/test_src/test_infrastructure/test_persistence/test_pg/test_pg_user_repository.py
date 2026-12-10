@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from osint_engine.infrastructure.persistence.pg.repositories.pg_user_repository import (
+from osint_engine_v0.infrastructure.persistence.pg.repositories.pg_user_repository import (  # noqa: E501
     PgUserRepository,
 )
 

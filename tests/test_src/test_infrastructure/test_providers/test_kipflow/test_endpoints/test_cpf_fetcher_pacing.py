@@ -6,20 +6,20 @@ from typing import TYPE_CHECKING
 import pytest
 from httpx2 import AsyncClient, MockTransport, Request, Response
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.infrastructure.providers.kipflow.endpoints.cpf_fetcher import (
+from osint_engine_v0.infrastructure.providers.kipflow.endpoints.cpf_fetcher import (
     KipFlowCPFFetcher,
 )
-from osint_engine.infrastructure.providers.kipflow.in_memory_rate_limiter import (
+from osint_engine_v0.infrastructure.providers.kipflow.in_memory_rate_limiter import (
     InMemoryKipFlowRateLimiter,
 )
 
 if TYPE_CHECKING:
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
 
 CPF = "10000000000"
 

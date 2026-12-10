@@ -4,11 +4,11 @@ import asyncio
 
 import pytest
 
-from osint_engine.application.auth.external_credential import (
+from osint_engine_v0.application.auth.external_credential import (
     ExternalCredential,
     Provider,
 )
-from osint_engine.infrastructure.providers.kipflow.in_memory_rate_limiter import (
+from osint_engine_v0.infrastructure.providers.kipflow.in_memory_rate_limiter import (
     InMemoryKipFlowRateLimiter,
 )
 

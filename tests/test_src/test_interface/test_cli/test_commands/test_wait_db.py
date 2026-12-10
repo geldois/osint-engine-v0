@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from osint_engine.config.settings import Settings
-from osint_engine.interface.cli.commands import wait_db
+from osint_engine_v0.config.settings import Settings
+from osint_engine_v0.interface.cli.commands import wait_db
 
 if TYPE_CHECKING:
     from asyncpg import Connection

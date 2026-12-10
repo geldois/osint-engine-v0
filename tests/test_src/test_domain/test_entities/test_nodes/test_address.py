@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from osint_engine.domain.entities.nodes import Address
-from osint_engine.domain.errors.entity_error import EntityInvalidIdentifierError
+from osint_engine_v0.domain.entities.nodes import Address
+from osint_engine_v0.domain.errors.entity_error import EntityInvalidIdentifierError
 
 
 def _make_address(*, cep: str, number: str = "100") -> Address:

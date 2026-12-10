@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from osint_engine.infrastructure.persistence.mem.default_pattern_sets import (
+from osint_engine_v0.infrastructure.persistence.mem.default_pattern_sets import (
     DEFAULT_PATTERN_SETS,
 )
-from osint_engine.infrastructure.persistence.mem.mem_seeder import seed_mem_storage
+from osint_engine_v0.infrastructure.persistence.mem.mem_seeder import seed_mem_storage
 
 if TYPE_CHECKING:
     from tests.fixtures.persistence import MakeMemStorage

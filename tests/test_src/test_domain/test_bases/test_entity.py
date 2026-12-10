@@ -7,9 +7,9 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from osint_engine.domain.entities.bases.entity import Entity, own_init_kwargs
-from osint_engine.domain.entities.bases.node import Node
-from osint_engine.domain.errors.entity_error import (
+from osint_engine_v0.domain.entities.bases.entity import Entity, own_init_kwargs
+from osint_engine_v0.domain.entities.bases.node import Node
+from osint_engine_v0.domain.errors.entity_error import (
     EntityEmptyIDFieldNameError,
     EntityInvalidIDFieldError,
     EntityInvalidIDTypeError,

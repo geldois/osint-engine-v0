@@ -7,21 +7,21 @@ from uuid import UUID
 
 import pytest
 
-from osint_engine.application.revision.entity_revision import EntityRevision
-from osint_engine.domain.entities.bases.entity import Entity
-from osint_engine.infrastructure.persistence.hybrid_uow import HybridUoW
-from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
-from osint_engine.infrastructure.persistence.mem.mem_uow import MemUoW
-from osint_engine.infrastructure.persistence.mem.repositories.mem_edge_repository import (  # noqa: E501
+from osint_engine_v0.application.revision.entity_revision import EntityRevision
+from osint_engine_v0.domain.entities.bases.entity import Entity
+from osint_engine_v0.infrastructure.persistence.hybrid_uow import HybridUoW
+from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
+from osint_engine_v0.infrastructure.persistence.mem.mem_uow import MemUoW
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_edge_repository import (  # noqa: E501
     MemEdgeRepository,
 )
-from osint_engine.infrastructure.persistence.mem.repositories.mem_entity_record_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_entity_record_repository import (  # noqa: E501
     MemEntityRecordRepository,
 )
-from osint_engine.infrastructure.persistence.mem.repositories.mem_graph_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_graph_repository import (  # noqa: E501
     MemGraphRepository,
 )
-from osint_engine.infrastructure.persistence.mem.repositories.mem_node_repository import (  # noqa: E501
+from osint_engine_v0.infrastructure.persistence.mem.repositories.mem_node_repository import (  # noqa: E501
     MemNodeRepository,
 )
 from tests.fakes.persistence import FakePgPool, RecordingHybridUoW
@@ -29,14 +29,14 @@ from tests.fakes.persistence import FakePgPool, RecordingHybridUoW
 if TYPE_CHECKING:
     from asyncpg import Pool
 
-    from osint_engine.application.auth.external_credential import ExternalCredential
-    from osint_engine.application.consumption.entity_record import EntityRecord
-    from osint_engine.config.container import Policies
-    from osint_engine.config.settings import Settings
-    from osint_engine.domain.entities.bases.edge import Edge
-    from osint_engine.domain.entities.bases.node import Node
-    from osint_engine.domain.entities.graphs import CompositeGraph
-    from osint_engine.domain.value_objects.text_pattern import TextPatternSet
+    from osint_engine_v0.application.auth.external_credential import ExternalCredential
+    from osint_engine_v0.application.consumption.entity_record import EntityRecord
+    from osint_engine_v0.config.container import Policies
+    from osint_engine_v0.config.settings import Settings
+    from osint_engine_v0.domain.entities.bases.edge import Edge
+    from osint_engine_v0.domain.entities.bases.node import Node
+    from osint_engine_v0.domain.entities.graphs import CompositeGraph
+    from osint_engine_v0.domain.value_objects.text_pattern import TextPatternSet
 
 type MakeHybridUoWFactory = Callable[[], Callable[[], HybridUoW]]
 type MakeMemEdgeRepository = Callable[..., MemEdgeRepository]

@@ -5,27 +5,29 @@ from typing import TYPE_CHECKING, override
 
 import pytest
 
-from osint_engine.application.auth.external_credential import Provider
-from osint_engine.application.contracts.fetchers.cpf_fetcher import CPFFetcher
-from osint_engine.application.contracts.services.kipflow_rate_limiter import (
+from osint_engine_v0.application.auth.external_credential import Provider
+from osint_engine_v0.application.contracts.fetchers.cpf_fetcher import CPFFetcher
+from osint_engine_v0.application.contracts.services.kipflow_rate_limiter import (
     KipFlowRateLimiter,
 )
-from osint_engine.application.use_cases.expansion.expand_by_cpf_batch import (
+from osint_engine_v0.application.use_cases.expansion.expand_by_cpf_batch import (
     EstimateCPFBatch,
     ExpandByCPFBatch,
 )
-from osint_engine.domain.entities.graphs import CompositeGraph
-from osint_engine.domain.entities.nodes import Person
-from osint_engine.infrastructure.errors.provider_error import InsufficientCreditsError
-from osint_engine.infrastructure.persistence.mem.mem_uow import MemUoW
+from osint_engine_v0.domain.entities.graphs import CompositeGraph
+from osint_engine_v0.domain.entities.nodes import Person
+from osint_engine_v0.infrastructure.errors.provider_error import (
+    InsufficientCreditsError,
+)
+from osint_engine_v0.infrastructure.persistence.mem.mem_uow import MemUoW
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from osint_engine.application.auth.external_credential import ExternalCredential
-    from osint_engine.application.revision.entity_revision import EntityRevision
-    from osint_engine.config.container import Policies
-    from osint_engine.infrastructure.persistence.mem.mem_storage import MemStorage
+    from osint_engine_v0.application.auth.external_credential import ExternalCredential
+    from osint_engine_v0.application.revision.entity_revision import EntityRevision
+    from osint_engine_v0.config.container import Policies
+    from osint_engine_v0.infrastructure.persistence.mem.mem_storage import MemStorage
     from tests.fixtures.application import (
         MakeEntityRecord,
         MakeEntityRevision,

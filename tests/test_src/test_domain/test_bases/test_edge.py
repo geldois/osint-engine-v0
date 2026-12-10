@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 
-from osint_engine.domain.errors.edge_error import EdgeSelfLoopError
+from osint_engine_v0.domain.errors.edge_error import EdgeSelfLoopError
 from tests.fakes.domain import FakeDefaultEdge, FakeEdge
 
 

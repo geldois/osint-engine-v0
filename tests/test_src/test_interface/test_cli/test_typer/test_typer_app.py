@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from typer.testing import CliRunner
 
-from osint_engine.interface.cli.typer import typer_app
+from osint_engine_v0.interface.cli.typer import typer_app
 
 
 @pytest.fixture

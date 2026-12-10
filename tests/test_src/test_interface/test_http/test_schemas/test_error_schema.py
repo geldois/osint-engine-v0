@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC
 
-from osint_engine.interface.http.schemas.error_schema import ErrorSchema
+from osint_engine_v0.interface.http.schemas.error_schema import ErrorSchema
 
 
 class TestErrorSchemaTimestamp:
