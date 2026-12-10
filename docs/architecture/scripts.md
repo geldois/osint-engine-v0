@@ -1,21 +1,20 @@
 # Scripts — what it does
 
 This is the project's own developer-facing tooling — the quality gate runner and one-off maintenance commands — kept
-entirely separate from the product itself so none of it ships in the deployed application. One command runs every check
-the project owns: the ban on comments, formatting, linting, import direction, static typing, shell, Markdown and TOML
+entirely separate from the product itself so none of it ships in the application image. One command runs every check the
+project owns: the ban on comments, formatting, linting, import direction, static typing, shell, Markdown and TOML
 linting, and the full automated test suite with coverage. A second command applies every safe automatic fixer to the
 whole repo. A completely separate, periodic command deliberately introduces small mutations into the codebase and
 confirms the test suite actually catches them, as a check on the tests' own effectiveness rather than just their
 pass/fail status — this one is never run as part of an ordinary commit, only by the weekly periodic workflow or by hand.
 
 Every commit is validated in full, automatically, by the git hook, and continuous integration runs the very same
-command. The image-build and deploy jobs of the same workflow need its test job, which runs that same command, and do
-nothing unless it passes, so nothing is published or deployed without every check having passed on the exact commit
-being shipped. A warning from any tool counts as a failure, and so does a missing required tool, which fails its check
-outright rather than being silently skipped. Each gate prints a header line and then its tool's own output, written
-straight to the terminal as the tool runs and never captured, so it keeps the tool's own formatting and appears the
-moment the gate finishes; a closing verdict line ends the run. There is no progress display and no separate report file
-to dig through. Each tool runs with the least verbose output flags confirmed for its pinned version.
+command, in the one job of the workflow that runs on every push and pull request; nothing is published or deployed. A
+warning from any tool counts as a failure, and so does a missing required tool, which fails its check outright rather
+than being silently skipped. Each gate prints a header line and then its tool's own output, written straight to the
+terminal as the tool runs and never captured, so it keeps the tool's own formatting and appears the moment the gate
+finishes; a closing verdict line ends the run. There is no progress display and no separate report file to dig through.
+Each tool runs with the least verbose output flags confirmed for its pinned version.
 
 ## Decisions
 
@@ -125,9 +124,8 @@ that the project already installs, so a step is judged by the same tool version 
 analyser runs offline, at its strictest persona that still avoids false positives, so the hook needs no token; the
 audits that need the hosting API are not run today (see Open problems). One of its audits is set aside on purpose, in
 the analyser's own configuration: the one demanding an explanatory comment on every permission, because the repository
-bans comments in every file. The host-side commands of the deploy job are committed shell files executed through the
-action's script path, which puts them under the shell linter and formatter and keeps every value out of text
-substitution.
+bans comments in every file. The frozen host-side commands are committed shell files, so they stay under the shell
+linter and formatter like any other script.
 
 Every check gate whose tool keeps a cache reads none, and a test pins that: a cache keyed on a file's content can show
 green on a machine where a cold run fails, as happened once when a new top-level directory changed which imports counted

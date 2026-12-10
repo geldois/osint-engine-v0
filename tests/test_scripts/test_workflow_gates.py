@@ -123,21 +123,13 @@ def test_the_mutation_matrix_is_every_mutated_layer() -> None:
     assert {layer.strip() for layer in match.group(1).split(",")} == set(layers())
 
 
-def test_only_the_main_branch_builds_and_deploys() -> None:
-    jobs = _ci_jobs()
-    gate = "    if: github.ref == 'refs/heads/main'\n"
-
-    assert gate not in jobs["test"]
-    assert gate in jobs["build"]
-    assert gate in jobs["deploy"]
-
-
-def test_the_deploy_chain_waits_for_the_gate() -> None:
+def test_the_pipeline_only_tests_and_never_publishes_or_deploys() -> None:
     jobs = _ci_jobs()
 
-    assert "    needs: test\n" in jobs["build"]
-    assert "    needs: build\n" in jobs["deploy"]
-    assert "    environment: production\n" in jobs["deploy"]
+    assert set(jobs) == {"test"}
+    assert "    if:" not in jobs["test"].split("    steps:", 1)[0]
+    assert "packages: write" not in _workflow("ci.yml")
+    assert "environment:" not in _workflow("ci.yml")
 
 
 def test_actionlint_checks_run_scripts_with_the_pinned_shellcheck(

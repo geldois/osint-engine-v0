@@ -107,11 +107,11 @@ underneath rather than a specific, documented one, until someone reproduces it a
   the `fastapi-throttle` limiter and the KipFlow pacing queue are in memory too, so the service is a single process by
   construction. Only accounts and external credentials survive, because they sit in PostgreSQL. When the real adapter
   lands, `GraphRepository.list_all_revisions()` (a full scan today, with `ListGraphCatalog` as its only caller) is the
-  one method to replace with an aggregated projection. Do it before any data that must outlive a deploy
+  one method to replace with an aggregated projection. Do it before any data that must outlive a restart
 - **A restart makes every earlier paid expansion look new, so the reuse lock lets the same CPF be billed again.** The
   lock reads the consumption log (`guard_reuse_lock.py`, through `entity_records`), which `HybridUoW` keeps in the
   in-memory snapshot, so after a restart a repeated call without `force` finds no earlier attempt and reaches KipFlow.
-  Every deploy therefore unlocks every paid route for every account. Persist the consumption log in PostgreSQL behind
+  Every restart therefore unlocks every paid route for every account. Persist the consumption log in PostgreSQL behind
   the existing repository contract, ahead of the graph storage and before any real paid use
 - **Concurrent units of work overwrite each other's consumption-log entries, so a batch can lose records without any
   restart.** `MemStorageSnapshot.commit_to_storage` (`mem_storage.py`) clears the live log and refills it from the copy

@@ -103,9 +103,6 @@ describe something other than what the caller actually received.
   studio can show a key back, at the price of exposing it in a response body and any log in front of it) is not written
   down as a decision; the route is throttled per account, but decide whether to keep it, mask it, or record the decision
   in this document
-- **`/health` and `/health/ready` do not report which commit is running.** After a deploy the pipeline proves the
-  process answers, not that it is the verified commit. Exposing the build SHA would let the pipeline compare it to
-  `${{ github.sha }}`
 - **Authenticated expansion buckets are a flat 100/min per route and per user (`_EXPANSION_REQUESTS_PER_MINUTE`)**, but
   Portal da Transparência's token ceiling is 90/min from 06:00 to 23:59 (higher overnight). With five Portal-backed
   routes (`/cnep`, `/ceis`, `/cepim`, `/ceaf`, `/peps`) the aggregate can exceed it, so the limiter protects this server

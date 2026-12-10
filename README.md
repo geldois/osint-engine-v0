@@ -290,7 +290,7 @@ GET /health
 ```
 
 Liveness — always `200 {"status": "ok"}` while the process is up, touching no dependency. Both health endpoints are
-unauthenticated and unthrottled so the deploy pipeline and any uptime monitor can poll them freely.
+unauthenticated and unthrottled so any uptime monitor can poll them freely.
 
 ```http
 GET /health/ready
@@ -480,7 +480,7 @@ refuses to start without them.
 | `FETCHER_READ_TIMEOUT`                | `30.0`                    | Seconds to read an upstream response                                 |
 | `PORTAL_TRANSPARENCIA_API_KEY`        | none                      | Dev and CI tooling only (fixture refresh); the app reads it per user |
 | `POSTGRES_USER` / `_PASSWORD` / `_DB` | none                      | Read by the compose Postgres service                                 |
-| `API_DOMAIN` / `IMAGE_TAG`            | none                      | Read by the production compose overlay (Caddy host, image tag)       |
+| `API_DOMAIN` / `IMAGE_TAG`            | none                      | Read only by the frozen production compose overlay in `deploy/`      |
 | `FORWARDED_ALLOW_IPS`                 | `*` in `deploy/compose.prod.yml` | Trust the proxy-forwarded client IP, which the per-IP limits need    |
 
 ### Run
@@ -543,32 +543,20 @@ resolver may not be resolving Docker Hub reliably — point the Docker daemon at
 
 then `sudo systemctl restart docker` and re-run the pulls.
 
-## Deploy
+## CI
 
 There are two workflows. `.github/workflows/periodic.yml` runs every Monday and on manual dispatch, never on a push: a
 `contract` job that re-verifies the providers' live response shapes with the key held by its own `contract` environment,
-and one `mutation` job per mutated layer. `.github/workflows/ci.yml` is the pipeline. Its `test` job runs the very same
-gate as the commit hook on every push to any branch and every pull request; on `main` alone, whether by push or by
-manual dispatch, and only if that job passes on that exact commit, it builds one `linux/amd64` image (the architecture
-of the host, an Oracle Cloud AMD shape) on ghcr.io tagged with the branch and with the commit SHA, then deploy over SSH
-to the host `deploy/cloud-init.sh` provisions, pulling the image by SHA so production runs exactly the commit that was
-verified. No release is cut: the image tag is the commit SHA and the history of conventional commits is the change log.
-The last step of the deploy job probes `https://${{ vars.API_DOMAIN }}/health` from the runner rather than from the
-host, so the check still reports a host that is itself the broken half — the probe therefore reaches Caddy by the name
-CI believes in, which Caddy only answers if the host serves that same name.
+and one `mutation` job per mutated layer. `.github/workflows/ci.yml` is the pipeline: its single `test` job runs the
+very same gate as the commit hook on every push to any branch and every pull request. Nothing builds, publishes or
+deploys an image, and no release is cut: the history of conventional commits is the change log.
 
-`docker/` holds what builds the image (the Dockerfile, its ignore file and the entrypoint); `deploy/` holds what runs on
-the host (the production compose overlay, the Caddyfile, the provisioning script and the two commands the deploy job
-runs). Those two commands are shell files, so they are checked like any other script, and every value reaches them
-through the environment of the job rather than by text substitution. Every workflow starts from no permissions, grants
-each job only what it uses, never persists the checkout credential, caps every job with a timeout, and is linted by
-actionlint and zizmor on every commit. `actionlint` is installed by `uv sync`, whose build downloads and checks its
-binary from github.com; on NixOS that needs `SSL_CERT_FILE` pointing at the system CA bundle.
-
-`vars.API_DOMAIN` (the production environment's variables: Settings, Environments, production) must mirror the
-`API_DOMAIN` line `deploy/cloud-init.sh` writes into the host's `.env`. It is repository-side state that no push
-updates, so migrating a domain edits both; the workflow compares the two and fails before restarting any container when
-they disagree.
+`docker/` (what builds the image) and `deploy/` (a one-host production setup: compose overlay, Caddyfile, provisioning
+script and two host-side commands) are frozen: no workflow reads them and nothing maintains them, but they stay under
+the same gates as every other file. Every workflow starts from no permissions, grants each job only what it uses, never
+persists the checkout credential, caps every job with a timeout, and is linted by actionlint and zizmor on every commit.
+`actionlint` is installed by `uv sync`, whose build downloads and checks its binary from github.com; on NixOS that needs
+`SSL_CERT_FILE` pointing at the system CA bundle.
 
 ## Quality gates
 
